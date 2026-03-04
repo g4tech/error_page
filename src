@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Author Card - Code Explanation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.08);
+        }
+        code {
+            background: #f4f4f4;
+            padding: 4px 6px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        ul {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Blog Author Card – Code Explanation</h1>
+
+    <p>This script dynamically fetches blog author details from a backend API and displays them inside a styled author card on the webpage.</p>
+
+    <h2>1. Global Variables</h2>
+    <p>
+        <code>originalData</code> stores the full API response.<br>
+        <code>blogCardData</code> stores formatted data used to build the UI.
+    </p>
+
+    <h2>2. Extract Page Path</h2>
+    <p>
+        The script gets the current page URL using:
+        <br><code>window.location.pathname</code>
+    </p>
+    <p>
+        It removes <code>/blog</code> and <code>.jsp</code> to generate the API path.
+    </p>
+    <p>
+        Example:<br>
+        <code>/blog/my-post.jsp → /my-post</code>
+    </p>
+
+    <h2>3. API Call</h2>
+    <p>
+        The function <code>getblogAuthors()</code> builds the API URL:
+    </p>
+    <p>
+        <code>http://localhost:8090/rest/user/blogauthors/{apiPath}</code>
+    </p>
+    <p>
+        It sends a GET request using jQuery AJAX.  
+        On success:
+    </p>
+    <ul>
+        <li>Saves response in <code>originalData</code></li>
+        <li>Creates formatted <code>blogCardData</code></li>
+        <li>Executes the callback function</li>
+    </ul>
+
+    <h2>4. Data Formatting</h2>
+    <p>The script structures the API response into:</p>
+    <ul>
+        <li>Author Image</li>
+        <li>Author Name</li>
+        <li>Social Media Links</li>
+        <li>Publish Date</li>
+        <li>Read Time</li>
+        <li>Blog Title</li>
+        <li>Description</li>
+        <li>Blog URL</li>
+    </ul>
+
+    <h2>5. Date Conversion</h2>
+    <p>
+        The backend date format (MM-DD-YYYY) is converted into:
+    </p>
+    <p>
+        <strong>Month Day, Year</strong><br>
+        Example: <code>02-12-2026 → February 12, 2026</code>
+    </p>
+
+    <h2>6. Dynamic HTML Creation</h2>
+    <p>
+        The script builds an author card containing:
+    </p>
+    <ul>
+        <li>Author Image</li>
+        <li>Author Name</li>
+        <li>Social Icons</li>
+        <li>Last Updated Date</li>
+        <li>Read Time</li>
+        <li>Blog Description</li>
+    </ul>
+
+    <h2>7. Insert into Page</h2>
+    <p>
+        The script searches for:
+        <br><code>.card.pt-5</code>
+    </p>
+    <p>
+        If a &lt;p&gt; tag exists inside it, the script replaces it with the new author card.  
+        If not, it appends the card at the end.
+    </p>
+
+    <h2>Important Fix</h2>
+    <p>
+        Incorrect:
+        <br><code>var baseURL = locolhost:8090;</code>
+    </p>
+    <p>
+        Correct:
+        <br><code>var baseURL = "http://localhost:8090";</code>
+    </p>
+
+    <h2>Final Result</h2>
+    <p>
+        When the page loads:
+    </p>
+    <ul>
+        <li>The script detects the blog URL</li>
+        <li>Calls the backend API</li>
+        <li>Fetches author details</li>
+        <li>Formats the data</li>
+        <li>Dynamically inserts a styled author card into the webpage</li>
+    </ul>
+
+    <p><strong>In summary:</strong> This code dynamically retrieves blog author information from an API and replaces part of the webpage with a formatted author card.</p>
+
+</div>
+
+</body>
+</html>
