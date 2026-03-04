@@ -57,6 +57,7 @@
     </p>
 
     <h2>3. API Call</h2>
+<h2>4. API Call & back</h2>
     <p>
         The function <code>getblogAuthors()</code> builds the API URL:
     </p>
